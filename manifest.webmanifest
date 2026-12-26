@@ -1,0 +1,16 @@
+{
+	"name": "Supply Chain Tycoon",
+	"short_name": "Supply Chain",
+	"description": "One dock, one van and a patch of concrete. Build it into a machine.",
+	"start_url": "./",
+	"scope": "./",
+	"display": "fullscreen",
+	"display_override": ["fullscreen", "standalone"],
+	"orientation": "landscape",
+	"background_color": "#12302b",
+	"theme_color": "#12302b",
+	"icons": [
+		{ "src": "index.apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+		{ "src": "icon512.png", "sizes": "512x512", "type": "image/png" }
+	]
+}
