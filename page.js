@@ -56,6 +56,29 @@ window.sct = (() => {
 		return JSON.stringify({ ratio, safe: [edge('Left'), edge('Top'), edge('Right'), edge('Bottom')], touch: fingers, store: store !== null });
 	}
 
+	// --- How many pictures a second ------------------------------------------------------
+	// Never by Engine.max_fps: a page cannot sleep, so the engine would go round and round
+	// until it is time, keep the processor at work without a break and leave the browser none.
+
+	let most = 0;
+	const pace = { now: -1, last: 0, go: true };
+	const frame = window.requestAnimationFrame.bind(window);
+	const due = (now) => {
+		if (now !== pace.now) { // one answer for all who ask about the same picture
+			pace.now = now;
+			pace.go = most === 0 || now - pace.last >= 1000 / most - 3;
+			if (pace.go) pace.last = now;
+		}
+		return pace.go;
+	};
+	window.requestAnimationFrame = (f) => {
+		const look = (now) => {
+			if (due(now)) f(now);
+			else frame(look);
+		};
+		return frame(look);
+	};
+
 	// --- Loading -----------------------------------------------------------------------
 
 	function progress(part, words) {
@@ -238,6 +261,7 @@ window.sct = (() => {
 	return {
 		start,
 		ready,
+		rate: (n) => { most = n; },
 		info,
 		on: (what, f) => { calls[what].push(f); },
 		ask: (title, text, then) => open(title, '', 'name', text, then),

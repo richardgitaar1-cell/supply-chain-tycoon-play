@@ -1,7 +1,7 @@
 'use strict';
 // Keeps one whole version of the game on the device. tools/export_pages.sh fills in the two lines below.
-const VERSION = '36ede4184f5f';
-const FILES = ['./','app.js','engine.bin','icon512.png','index.apple-touch-icon.png','index.audio.position.worklet.js','index.audio.worklet.js','index.icon.png','index.js','index.pck','manifest.webmanifest','page.css','page.js'];
+const VERSION = '81cd5fc68cbc';
+const FILES = ['./','app.js','engine.bin','icon512.png','index.apple-touch-icon.png','index.audio.position.worklet.js','index.audio.worklet.js','index.icon.png','index.js','index.pck','lean.js','manifest.webmanifest','page.css','page.js'];
 const NAME = `supply-chain-tycoon ${VERSION}`;
 
 self.addEventListener('install', (e) => {
